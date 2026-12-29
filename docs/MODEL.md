@@ -1,0 +1,7 @@
+# Text model
+
+Raw input is a well-formed JavaScript UTF-16 string of at most 80 code units. A high surrogate must be followed by a low surrogate, and an isolated low surrogate is invalid. This explicit validation avoids silently encoding a replacement character for malformed text. The selected mode is raw, NFC or NFD. Normalization produces a separate effective string and may expand beyond the raw 80-unit bound. Raw state is never changed by the normalization selector.
+
+The native Intl.Segmenter("und", {granularity:"grapheme"}) supplies segments and UTF-16 start offsets over effective text. End = start + segment.length. The code points are enumerated via JavaScript's string iterator; code point labels are uppercase hexadecimal padded to at least four digits. TextEncoder gives UTF-8 bytes for each effective cluster and the entire effective string. Empty input is valid and has zero counts. No segmenter means a clearly labeled unsupported result, not a misleading code-point fallback.
+
+CRLF is one grapheme with two code points. Combining sequences and emoji ZWJ sequences demonstrate why cluster length and byte length differ. The native textarea can canonicalize CRLF to LF on editing: preset raw CRLF remains intact in model until an actual input event. Offset receipts are always for effective analysis. Undo restores the previous raw/mode snapshot, not just text; history is bounded to 32 distinct applied states. Reset clears history and drafts.
