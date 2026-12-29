@@ -1,0 +1,3 @@
+# Accessibility
+
+Use native textarea, dropdown and buttons for keyboard and touch. Visible labels and status describe draft, applied or invalid state. Grapheme tiles are supplemental; every cluster also has readable table offsets, code points and bytes, and an empty state is explicit. CRLF and spaces have textual labels; other invisible or combining sequences can be inspected via code point labels. The table is semantically structured, keyboard-focusable and locally horizontally scrollable. Responsive layout allows long strings to wrap. No animation, sound, photos, remote fonts or clipboard access. Browser tests use narrow and wide viewports and reduced-motion settings, but are not formal WCAG conformance claims.
