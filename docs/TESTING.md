@@ -1,0 +1,5 @@
+# Testing
+
+Run npm test for independent curated expected cluster offsets, UTF-16/code-point/byte counts, NFC/NFD receipts, 64 safe delimiter concatenation cases, sum-of-cluster byte invariants, 80-unit bound, malformed surrogate rejection, unavailable segmenter and immutable transaction behavior. Fixed expected results are not copied standards fixtures.
+
+Hosted Pages checks the real static site at widths 1280, 768, 390, 320 and motion reduce/no-preference. It checks initial visible counts and last cluster row, NFC draft isolation, Apply, Undo, emoji family and flag, CRLF preset, keyboard deletion to zero, malformed surrogate injection, reset and a separate unavailable-browser context. Document overflow must not exceed viewport; local reference table remains scrollable on narrow screens; no page errors and custom 404. These are planned gates until hosted evidence is confirmed. CodeQL includes both JS/TS and Actions and full JS extraction opt-in. No claimed formal language, encoding or accessibility certification.
