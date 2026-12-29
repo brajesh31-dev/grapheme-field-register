@@ -1,0 +1,16 @@
+name: Segmentation or layout discrepancy
+description: Report synthetic reproducible text behavior
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic text and selected normalization (no secrets)
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Expected and actual offsets and counts, browser and viewport
+    validations:
+      required: true
