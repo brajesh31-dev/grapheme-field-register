@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grapheme Field Register — a Unicode compositor</title>
+<meta name="description" content="Compare grapheme clusters, code points, UTF-16 units and UTF-8 bytes locally.">
+<link rel="canonical" href="https://brajesh31-dev.github.io/grapheme-field-register/">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./art/register.svg"></head>
+<body><a class="skip" href="#bench">Skip to text bench</a>
+<header><span>GRAPHEME / FIELD REGISTER</span><span>COMPOSITOR STUDIES · 04</span></header>
+<main><section class="intro"><div><p class="label">ONE TEXT, SEVERAL WAYS TO COUNT</p>
+<h1>The shape<br>of a character.</h1>
+<p>Compare perceived-character boundaries and underlying Unicode representations. This local study uses your browser's grapheme segmenter; it is not a universal language or typography test.</p></div>
+<img src="./art/register.svg" alt="Original overlapping letter and accent construction" width="180" height="120"></section>
+<div class="bench" id="bench"><section class="plate"><p class="label">APPLIED COMPOSITOR / UTF-16 OFFSETS</p>
+<div id="applied-receipt" class="receipt"></div><div id="tiles" class="tiles" aria-label="Applied grapheme cluster tiles"></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable cluster table">
+<table><caption>Applied clusters, exclusive end offsets in effective text</caption><thead><tr>
+<th scope="col">Cluster</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Code points</th><th scope="col">Bytes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="label">DRAFT PREVIEW / UNAPPLIED</p><div id="draft-receipt" class="receipt"></div>
+<div id="draft-tiles" class="tiles" aria-label="Draft grapheme cluster tiles"></div></section>
+<aside><p class="label">LOCAL TEXT CONTROL / DRAFT</p>
+<label for="raw">Synthetic text (no secrets)</label><textarea id="raw" maxlength="80" rows="4" aria-describedby="raw-help"></textarea>
+<p id="raw-help">At most 80 UTF-16 code units in raw input. Text stays local and is not retained after reload.</p>
+<label for="mode">Explicit normalization</label><select id="mode"><option value="raw">Raw, unchanged</option><option>NFC</option><option>NFD</option></select>
+<div class="actions"><button id="apply">Apply</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p><p>History: <span id="history">0</span></p>
+<h2>Study specimens</h2><div class="presets" id="presets"></div>
+<p>Presets draft the raw text without applying. CRLF may become LF in the native textarea when edited; the preset preserves CRLF in the model until you edit. Normalization changes effective analysis only, never the stored raw draft. Invisible characters have textual names or code point labels.</p></aside></div>
+<section class="notes"><h2>Read the boundaries</h2><p>Reference: <a href="https://www.unicode.org/reports/tr29/">Unicode Standard Annex #29</a>, text segmentation. Results follow the browser implementation and its Unicode version; this is not an independent conformance suite. UTF-16 offsets count code units, UTF-8 bytes use TextEncoder, not file size. A grapheme cluster need not equal a rendered glyph or a language-specific letter.</p></section>
+</main><footer>Independent local education · no upload · no normalization without selection</footer><script type="module" src="./app.mjs"></script></body></html>
